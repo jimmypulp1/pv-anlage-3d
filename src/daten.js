@@ -107,7 +107,7 @@ export function nachbarn() {
 
 export const baeume = umgebung.baeume.map((b) => {
   const spitz = b.form === 'spitz', unten = b.hoehe * (spitz ? 0.05 : 0.27);
-  return { ...b, spitz, mitte: [b.ort[0], BODEN + (b.hoehe + unten) / 2, b.ort[1]], ry: (b.hoehe - unten) / 2 };
+  return { ...b, spitz, mitte: [(b.krone ?? b.ort)[0], BODEN + (b.hoehe + unten) / 2, (b.krone ?? b.ort)[1]], ry: (b.hoehe - unten) / 2 };
 });
 export const { hecken, strassen } = umgebung;
 

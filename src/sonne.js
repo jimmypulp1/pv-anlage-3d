@@ -68,8 +68,8 @@ export class Szene {
     if (mitBaeumen) for (const b of baeume) {
       const o = sub(p, b.mitte), s = [b.radius, b.ry, b.radius];
       const O = o.map((x, i) => x / s[i]), D = d.map((x, i) => x / s[i]);
-      const a = mal(D, D), h = mal(O, D), q = h * h - a * (mal(O, O) - 1);
-      if (q > 0 && h < 0) t *= durchlass(b, tag);
+      const a = mal(D, D), h = mal(O, D), c = mal(O, O) - 1;
+      if (c < 0 || (h < 0 && h * h > a * c)) t *= durchlass(b, tag);
     }
     return t;
   }

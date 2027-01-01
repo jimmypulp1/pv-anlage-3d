@@ -70,7 +70,7 @@ for (const b of baeume) {
   geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: b.farbe, roughness: 1, side: THREE.DoubleSide, alphaTest: 0.5, alphaMap: laubDicht }));
   m.scale.set(b.radius, b.ry, b.radius); m.position.set(...b.mitte); m.castShadow = m.receiveShadow = true;
-  const d = Math.min(0.35, b.radius * 0.07), st = new THREE.Mesh(new THREE.CylinderGeometry(d * 0.5, d, b.hoehe * 0.75, 8), new THREE.MeshStandardMaterial({ color: '#5a4a3c', roughness: 1 }));
+  const d = Math.min(0.45, b.radius * 0.07), st = new THREE.Mesh(new THREE.CylinderGeometry(d * 0.5, d, b.hoehe * 0.75, 8), new THREE.MeshStandardMaterial({ color: '#5a4a3c', roughness: 1 }));
   st.position.set(b.ort[0], BODEN + b.hoehe * 0.375, b.ort[1]); st.castShadow = true; kronen.push({ b, m }); wald.add(m, st);
 }
 // Nordpfeil am Boden, Sonne und Sonnenbahn
