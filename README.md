@@ -19,7 +19,7 @@
 - Vorplanung, **nichts davon ist vor Ort gemessen**. Hausmaße aus dem 3D-Haus (Version vom 31.12.2026), Garage (Dach 4,2 × 8,5 m), Flachdach, Fenster und Tritte aus dem Luftbild, etwa 20 cm genau.
 - Knick im Ostdach: Höhe und Neigung (35° unten) sind angenommen.
 - Bäume: Lage aus dem Luftbild, Höhe und Lichtdurchlass geschätzt (Laub 15 %, kahl 60 %).
-- Der große Baum vor dem Haus ist etwa 1 m höher als der First angesetzt (10,9 m über dem Boden, Krone 12,4 m breit). Der Stamm steht 3 m von der Hausecke (Angabe vor Ort), die Krone ist nach dem Luftbild etwa 2,4 m zur Straße versetzt (`krone` in `src/umgebung.js`).
+- Der große Baum vor dem Haus ist etwa 1 m höher als der First angesetzt (10,9 m über dem Boden, Krone 12,4 m breit). Der Stamm steht etwa 2,4 m vor der Hausecke (Angabe vor Ort), die Krone ist nach dem Luftbild etwa 2,4 m zur Straße versetzt (`krone` in `src/umgebung.js`).
 - Leistung bei klarem Himmel. Jahresertrag mit groben Monatswerten für NRW und Systemfaktor 0,78, ohne Kabelverluste.
 - Teilverschattung ist anteilig gerechnet, in Wirklichkeit ist der Verlust oft größer.
 
