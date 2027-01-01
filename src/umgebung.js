@@ -39,7 +39,7 @@ export default {
   }
  ],
  "baeume": [
-  {"ort": [ -6.0, 10.2],"radius": 5.6,"hoehe": 12,"farbe": "#6d7438"
+  {"ort": [ -6.0, 10.2],"radius": 6.5,"hoehe": 20,"farbe": "#6d7438"
   },
   {"ort": [ 8.0, 7.7],"radius": 2.7,"hoehe": 7.5,"farbe": "#415a3c"
   },
