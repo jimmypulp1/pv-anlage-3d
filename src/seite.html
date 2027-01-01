@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PV-Anlage 3D</title>
+<meta name="claude:search" content="3D-Modell eines Wohnhauses mit Garage und geplanten Solarmodulen. Datum und Uhrzeit lassen sich verschieben, Sonne und Schatten wandern mit, und die Seite zeigt Leistung und geschätzten Ertrag je Dachfläche. Solarplaner, Schattensimulation, PV-Belegungsplan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--ink:light-dark(#1b1e24,#eceef2);--leise:light-dark(#5b6270,#a4abb8);--linie:light-dark(#d9dce2,#343943);--feld:light-dark(#f1f2f5,#22262e);--akzent:light-dark(#1f5fbf,#7fb0ff);--sonne:light-dark(#b86e00,#ffc24a);--aufakzent:light-dark(#fff,#10131a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 380px;overflow:hidden}
+#bild{position:relative;overflow:hidden;background:#a9c6e0;height:100%}
+#bild canvas{display:block;touch-action:none}
+#marken div{position:absolute;left:0;top:0;padding:3px 9px;border-radius:14px;background:#14171dd9;color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
+#marken b{color:#ffd36b}
+#blick{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#blick button{flex:none;background:#14171dd9;color:#fff;border-color:#ffffff30}
+#blick button[aria-pressed=true]{background:#ffd36b;color:#14171d}
+#stand{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:10px;background:#14171dd9;color:#fff;font-size:14px;max-width:calc(100% - 24px)}
+#laden{position:absolute;inset:0;display:grid;place-items:center;color:#14171d}
+aside{overflow-y:auto;height:100%;padding:18px 18px 40px;border-left:1px solid var(--linie)}
+h1{font-size:24px;line-height:1.1;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px}p{margin:6px 0}
+small,.leise{color:var(--leise);font-size:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--linie);border-radius:10px;background:var(--feld);color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--akzent);color:var(--aufakzent);border-color:transparent}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.reihe{display:flex;flex-wrap:wrap;gap:6px}
+.gross{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+label.r{display:grid;grid-template-columns:1fr auto;margin-top:10px}label.r output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;accent-color:var(--akzent);margin:0}
+label.h{display:flex;align-items:center;gap:10px;min-height:44px}label.h input{width:22px;height:22px;accent-color:var(--akzent);flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:7px 0 7px 8px;text-align:right;border-bottom:1px solid var(--linie);font-weight:400}th{color:var(--leise);font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0}tfoot td{font-weight:700;border:0}
+#kurve{display:block;width:100%;height:170px;touch-action:pan-y}#kurve text{font-size:13px;fill:var(--leise)}
+#wahl{background:var(--feld);border-radius:10px;padding:10px 12px;margin-top:10px}
+#skala{height:10px;border-radius:5px;background:linear-gradient(90deg,#10182b,#1d4f9c,#5fa8ff,#dff0ff);margin-top:6px}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0}
+@media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:52% 48%}aside{border:0;border-top:1px solid var(--linie);padding:14px 16px 40px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main id="bild"><div id="laden">Das Haus wird aufgebaut …</div><div id="marken"></div><div id="stand"></div>
+<nav id="blick" aria-label="Blickrichtung"></nav></main>
+<aside>
+<h1>PV-Anlage auf dem Dach</h1>
+<p class="leise">Vorplanung, noch nicht vor Ort gemessen. Ziehen dreht, zwei Finger oder Mausrad zoomt.</p>
+<div class="gross" id="jetzt"></div>
+<div class="leise" id="jetztText"></div>
+<label class="r" for="zeit">Uhrzeit<output id="zeitText"></output><input type="range" id="zeit" min="0" max="23.75" step="0.25" value="14"></label>
+<label class="r" for="tag">Tag<output id="tagText"></output><input type="range" id="tag" min="1" max="365" step="1" value="172"></label>
+<div class="reihe" id="tage"></div>
+<div id="wahl" hidden></div>
+<h2 id="kurveTitel">Leistung über den Tag</h2>
+<svg id="kurve" role="img" aria-labelledby="kurveTitel"></svg>
+<p class="leise" id="kurveText"></p>
+<h2>Je Dachfläche</h2>
+<table><thead><tr><th>Fläche</th><th>Module</th><th>jetzt</th><th>im Jahr</th></tr></thead><tbody id="zeilen"></tbody><tfoot id="summe"></tfoot></table>
+<h2>Anzeigen</h2>
+<label class="h"><input type="checkbox" id="e1" checked>Etappe 1: Flachdach und Westschräge</label>
+<label class="h"><input type="checkbox" id="e2" checked>Etappe 2: Haus Ost und Garage</label>
+<label class="h"><input type="checkbox" id="baum" checked>Bäume (Bild und Schatten)</label>
+<label class="h"><input type="checkbox" id="farbe" checked>Module nach Leistung färben</label>
+<div id="skala" role="img" aria-label="Farbskala von dunkel, keine Leistung, bis hell, volle Leistung"></div><div class="reihe leise" style="justify-content:space-between"><span>0 W</span><span>500 W je Modul</span></div>
+<label class="h"><input type="checkbox" id="kabel">Kabelwege zur Solix im Keller</label>
+<h2>Knick im Ostdach</h2>
+<p class="leise">Die Höhe des Knicks ist noch nicht gemessen. Davon hängt ab, wie viele Module passen.</p>
+<div class="reihe" id="knick"><button data-v="hoch">1,65 m: 5 Module</button><button data-v="tief">1,20 m: 4 Module</button></div>
+<h2>Wie genau ist das?</h2>
+<ul class="leise">
+<li>Leistung und Tageskurve gelten für klaren Himmel, der Jahresertrag für durchschnittliches Wetter. Beides vor Kabelverlusten.</li>
+<li>Hausmaße stammen aus dem 3D-Haus, Garage, Flachdach und Fenster aus dem Luftbild (etwa 20 cm genau).</li>
+<li>Höhe und Dichte der Bäume sind geschätzt. Im Winter lassen Laubbäume hier 60 % der Sonne durch, im Sommer 15 %.</li>
+<li>Halb verschattete Module verlieren in Wirklichkeit oft mehr, als hier gerechnet wird.</li>
+<li>Die Kabelwege sind nur schematisch.</li>
+</ul>
+</aside>
+<script>/*SKRIPT*/</script>
+</body>
+</html>
